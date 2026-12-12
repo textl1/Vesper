@@ -1,0 +1,52 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jarvis.CSharp", "src\Jarvis.CSharp\Jarvis.CSharp.csproj", "{B0A4C8E2-7F34-4A1D-9E5B-6C8D2A0F1E34}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jarvis.Core", "src\Jarvis.Core\Jarvis.Core.csproj", "{D3E5F7A1-8B46-4C2D-A9F7-5E1B3C8D2A90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jarvis.Services", "src\Jarvis.Services\Jarvis.Services.csproj", "{E6F7A9B3-9C57-4D3E-B8A5-7F2C4D6E0A1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jarvis.Platform", "src\Jarvis.Platform\Jarvis.Platform.csproj", "{F7A8B9C4-0D68-4E4F-C9B6-8A3D5E7F1C2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jarvis.Tests", "src\Jarvis.Tests\Jarvis.Tests.csproj", "{A1B2C3D4-0000-0000-0000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jarvis.App", "src\Jarvis.App\Jarvis.App.csproj", "{C3D4E5F6-1111-2222-3333-444455556666}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B0A4C8E2-7F34-4A1D-9E5B-6C8D2A0F1E34}.Debug|x64.ActiveCfg = Debug|x64
+		{B0A4C8E2-7F34-4A1D-9E5B-6C8D2A0F1E34}.Debug|x64.Build.0 = Debug|x64
+		{B0A4C8E2-7F34-4A1D-9E5B-6C8D2A0F1E34}.Release|x64.ActiveCfg = Release|x64
+		{B0A4C8E2-7F34-4A1D-9E5B-6C8D2A0F1E34}.Release|x64.Build.0 = Release|x64
+		{D3E5F7A1-8B46-4C2D-A9F7-5E1B3C8D2A90}.Debug|x64.ActiveCfg = Debug|x64
+		{D3E5F7A1-8B46-4C2D-A9F7-5E1B3C8D2A90}.Debug|x64.Build.0 = Debug|x64
+		{D3E5F7A1-8B46-4C2D-A9F7-5E1B3C8D2A90}.Release|x64.ActiveCfg = Release|x64
+		{D3E5F7A1-8B46-4C2D-A9F7-5E1B3C8D2A90}.Release|x64.Build.0 = Release|x64
+		{E6F7A9B3-9C57-4D3E-B8A5-7F2C4D6E0A1B}.Debug|x64.ActiveCfg = Debug|x64
+		{E6F7A9B3-9C57-4D3E-B8A5-7F2C4D6E0A1B}.Debug|x64.Build.0 = Debug|x64
+		{E6F7A9B3-9C57-4D3E-B8A5-7F2C4D6E0A1B}.Release|x64.ActiveCfg = Release|x64
+		{E6F7A9B3-9C57-4D3E-B8A5-7F2C4D6E0A1B}.Release|x64.Build.0 = Release|x64
+		{F7A8B9C4-0D68-4E4F-C9B6-8A3D5E7F1C2A}.Debug|x64.ActiveCfg = Debug|x64
+		{F7A8B9C4-0D68-4E4F-C9B6-8A3D5E7F1C2A}.Debug|x64.Build.0 = Debug|x64
+		{F7A8B9C4-0D68-4E4F-C9B6-8A3D5E7F1C2A}.Release|x64.ActiveCfg = Release|x64
+		{F7A8B9C4-0D68-4E4F-C9B6-8A3D5E7F1C2A}.Release|x64.Build.0 = Release|x64
+		{A1B2C3D4-0000-0000-0000-000000000001}.Debug|x64.ActiveCfg = Debug|x64
+		{A1B2C3D4-0000-0000-0000-000000000001}.Debug|x64.Build.0 = Debug|x64
+		{A1B2C3D4-0000-0000-0000-000000000001}.Release|x64.ActiveCfg = Release|x64
+		{A1B2C3D4-0000-0000-0000-000000000001}.Release|x64.Build.0 = Release|x64
+		{C3D4E5F6-1111-2222-3333-444455556666}.Debug|x64.ActiveCfg = Debug|x64
+		{C3D4E5F6-1111-2222-3333-444455556666}.Debug|x64.Build.0 = Debug|x64
+		{C3D4E5F6-1111-2222-3333-444455556666}.Release|x64.ActiveCfg = Release|x64
+		{C3D4E5F6-1111-2222-3333-444455556666}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

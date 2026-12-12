@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Настройки Веспера</title>
+<style>
+:root{--bg:#0b0b0c;--card:#17171a;--card2:#202024;--line:rgba(255,255,255,.09);--fg:#fff;--mut:rgba(255,255,255,.52);--acc:#9be38a;--ok:#9be38a;--bad:#ff8a8a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+.app{display:flex;height:100vh;min-height:360px;max-width:860px;margin:0 auto}
+nav{width:160px;flex:none;padding:14px 10px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+nav h1{font-size:15px;font-weight:400;margin:2px 10px 12px;letter-spacing:.02em}
+nav button{display:flex;align-items:center;gap:9px;height:36px;padding:0 12px;border:0;border-radius:18px;background:transparent;color:var(--mut);font:inherit;font-weight:400;cursor:pointer;text-align:left;transition:background .25s,color .25s,transform .3s cubic-bezier(.34,1.56,.64,1)}
+nav button svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{color:#fff;background:rgba(255,255,255,.07)}nav button:active{transform:scale(.94)}
+nav button.on{background:rgba(255,255,255,.92);color:#0b0b0c}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.pane{flex:1;min-height:0;overflow-y:auto;padding:16px 20px 8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.sec{display:none}.sec.on{display:block;animation:in .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:12px;font-weight:400;color:var(--mut);letter-spacing:.05em;text-transform:uppercase;margin:4px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px;margin-bottom:14px}
+.f{padding:12px 0;border-bottom:1px solid var(--line)}.f:last-child{border-bottom:0}
+.f>label,.t .n{display:block;font-weight:400;font-size:14px}
+small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:2px;line-height:1.4}
+input[type=text],input[type=password],select{width:100%;margin-top:8px;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-weight:300;outline:0;transition:border-color .2s}
+select{cursor:pointer}select option{background:#202024}
+input:focus,select:focus{border-color:rgba(255,255,255,.35)}
+.t{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.t:last-child{border-bottom:0}.t>div{flex:1;min-width:0}
+.sw{position:relative;width:44px;height:26px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:13px;background:var(--card2);border:1px solid var(--line);transition:background .25s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.sw input:checked+i{background:var(--acc);border-color:var(--acc)}.sw input:checked+i::after{transform:translateX(18px);background:#0b0b0c}
+.sw input:focus-visible+i{outline:2px solid #fff;outline-offset:2px}
+.rg{display:flex;align-items:center;gap:12px;margin-top:10px}.rg output{min-width:56px;text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;background:var(--card2);outline:0;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+.cols{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.cols button.c{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+.cols button.c:hover{transform:scale(1.12)}.cols button.c.on{border-color:#fff}
+.cols input[type=color]{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 20px 14px;border-top:1px solid var(--line);background:var(--bg)}
+button.p,button.g{height:36px;padding:0 16px;border-radius:18px;border:0;font:inherit;font-weight:400;cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+button.p{background:rgba(255,255,255,.92);color:#0b0b0c}button.g{background:var(--card2);color:#fff}
+button.p:active,button.g:active{transform:scale(.93);transition-duration:.08s}button:disabled{opacity:.45}
+.lvl{height:6px;border-radius:3px;background:var(--card2);margin:10px 0 4px;overflow:hidden;display:none}.lvl i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#msg{display:none;margin:0 20px 8px;white-space:pre-wrap;padding:9px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:400;font-size:13px;animation:in .25s ease}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--card2);border-radius:12px;margin:8px 0 0;font-weight:300}
+.row span{flex:1;min-width:0;word-break:break-word}.row button{width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;font-size:16px}.row button:hover{background:rgba(255,255,255,.1);color:#fff}
+footer{color:var(--mut);font-size:12px;font-weight:400;padding:4px 2px 12px;word-break:break-all}
+body.embed .app{max-width:none;height:100vh}body.embed nav h1{display:none}.cols input[type=color]::-webkit-color-swatch-wrapper{padding:0}.cols input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+@media (max-width:560px){nav{width:54px}nav h1,nav button span{display:none}nav button{justify-content:center;padding:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="app">
+<nav id="nav"><h1>Настройки</h1></nav>
+<div class="main"><div class="pane" id="pane"></div><div id="msg"></div>
+<div class="bar"><button class="p" id="save">Сохранить</button><button class="g" id="test">Проверить нейросеть</button></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.body.classList.add('embed');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tell({close:true})});
+function tell(o){if(EMBED&&parent!==window)try{parent.postMessage(Object.assign({type:'jarvis-settings'},o),'*')}catch(e){}}
+function show(t,c){const m=$('#msg');m.style.display='block';m.className=c||'';m.textContent=t}
+const IC={gen:'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4',voice:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3',key:'M15 7a4 4 0 1 1-3.5 5.9L4 20v-3h3v-3h3l1.6-1.6A4 4 0 0 1 15 7z',cmd:'M4 5h16v11H9l-5 4z'};
+const SECS=[{id:'gen',t:'Общие'},{id:'voice',t:'Голос'},{id:'keys',t:'Ключи',i:'key'},{id:'cmds',t:'Команды',i:'cmd'}];
+const KEYS={gen:['VESPER_CITY'],voice:['VESPER_TTS','VESPER_MIC_DEVICE','VESPER_MIC_THRESHOLD'],
+ keys:['LLM_API_KEY','LLM_URL','LLM_MODEL','STT_API_KEY','STT_MODEL','STT_URL','TG_BOT_TOKEN','TG_USER_ID','LLM_PROXY','SEARCH_PROXY','TG_PROXY'],cmds:['VESPER_PIN','VISION_MODEL']};
+/* внешний вид острова хранится в браузере: цвет, скорость сворачивания, наведение, уведомления */
+const UI_DEF={accent:'#9be38a',leave:420,hover:true,notice:true,scale:100,pill:'sometimes',hidegames:true,hidecap:false,indic:true,drag:false,live:true};
+function uiGet(){try{return Object.assign({},UI_DEF,JSON.parse(localStorage.getItem('jarvis-ui')||'{}'))}catch(e){return Object.assign({},UI_DEF)}}
+function uiSet(k,v){const u=uiGet();u[k]=v;try{localStorage.setItem('jarvis-ui',JSON.stringify(u))}catch(e){}document.documentElement.style.setProperty('--acc',u.accent);tell({ui:true})}
+let cfg=null,sec='gen';
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toggle(name,hint,on,fn,id){const t=el('div','t','<div><span class="n">'+name+'</span><small>'+hint+'</small></div><label class="sw"><input type="checkbox"'+(id?' id="'+id+'"':'')+(on?' checked':'')+'><i></i></label>');t.querySelector('input').onchange=e=>fn(e.target.checked);return t}
+function range(name,hint,min,max,step,val,fmt,fn,id){const f=el('div','f','<label>'+name+'<small>'+hint+'</small></label><div class="rg"><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"'+(id?' id="'+id+'"':'')+'><output></output></div>');const r=f.querySelector('input'),o=f.querySelector('output');const up=()=>{o.textContent=fmt(r.value)};up();r.oninput=()=>{up();fn&&fn(r.value)};return f}
+async function field(x){
+  const f=el('div','f');const l=el('label','',esc(x.label));const s=el('small','',esc(x.hint)+(x.secret&&x.set?'. Сейчас задан: оставьте пустым, чтобы не менять':''));l.appendChild(s);
+  if(x.key==='VESPER_MIC_THRESHOLD'){const v=parseInt(x.value)||400;return range('Чувствительность микрофона',x.hint,100,Math.max(1500,v),50,v,v=>v,null,'k_'+x.key)}
+  f.appendChild(l);
+  if(x.key==='VESPER_TTS'){const sel=el('select');sel.id='k_'+x.key;for(const [v,t] of [['ru-RU-DmitryNeural','Дмитрий (мужской, нейросетевой)'],['ru-RU-SvetlanaNeural','Светлана (женский, нейросетевой)'],['off','Голос Windows (без интернета)']])sel.appendChild(new Option(t,v));sel.value=x.value||'ru-RU-DmitryNeural';f.appendChild(sel);return f}
+  if(x.key==='VESPER_MIC_DEVICE'){const sel=el('select');sel.id='k_'+x.key;sel.appendChild(new Option('По умолчанию (микрофон Windows)',''));let list=[];try{const r2=await fetch('/api/mic/devices',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});list=(await r2.json()).devices||[]}catch(e){}
+    for(const n of list)sel.appendChild(new Option(n,n));const cur=x.value||'';if(cur&&!list.includes(cur))sel.appendChild(new Option(cur+(/^\d+$/.test(cur)?' (номер)':' (не найден)'),cur));sel.value=cur;f.appendChild(sel);return f}
+  const i=el('input');i.type=x.secret?'password':'text';i.id='k_'+x.key;i.autocomplete='off';i.spellcheck=false;i.value=x.secret?'':(x.value||'');i.placeholder=x.secret&&x.set?'••••••••':'';f.appendChild(i);return f}
+async function build(){
+  if(!cfg||!cfg.fields){show('Не удалось получить настройки от ядра','bad');return}
+  const nav=$('#nav');nav.innerHTML='<h1>Настройки</h1>';
+  SECS.forEach(s=>{const b=el('button',s.id===sec?'on':'','<svg viewBox="0 0 24 24"><path d="'+IC[s.i||s.id]+'"/></svg><span>'+s.t+'</span>');b.onclick=()=>{sec=s.id;nav.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id==='s_'+sec));$('#test').style.display=sec==='keys'?'':'none';$('#pane').scrollTop=0};nav.appendChild(b)});
+  const pane=$('#pane');pane.innerHTML='';const by={};cfg.fields.forEach(x=>by[x.key]=x);const u=uiGet();
+  const S={};for(const s of SECS){S[s.id]=el('div','sec'+(s.id===sec?' on':''));S[s.id].id='s_'+s.id;pane.appendChild(S[s.id])}
+  const card=(p,title)=>{if(title)p.appendChild(el('h2','',title));const c=el('div','card');p.appendChild(c);return c};
+  /* Общие */
+  let c=card(S.gen,'Основное');for(const k of KEYS.gen)c.appendChild(await field(by[k]));
+  c=card(S.gen,'Внешний вид острова');
+  const cf=el('div','f','<label>Цвет акцентов<small>подсветка микрофона, включённых кнопок и краёв острова</small></label>');const cols=el('div','cols');
+  for(const col of ['#9be38a','#7cc4ff','#c3a6ff','#ffb86b','#ff8fa3','#f4f1c9']){const b=el('button','c'+(u.accent.toLowerCase()===col?' on':''));b.style.background=col;b.title=col;b.onclick=()=>{uiSet('accent',col);pick.value=col;cols.querySelectorAll('.c').forEach(x=>x.classList.toggle('on',x===b))};cols.appendChild(b)}
+  const pick=el('input');pick.type='color';pick.value=u.accent;pick.title='Свой цвет';pick.oninput=()=>{uiSet('accent',pick.value);cols.querySelectorAll('.c').forEach(x=>x.classList.remove('on'))};cols.appendChild(pick);cf.appendChild(cols);c.appendChild(cf);
+  c.appendChild(range('Скорость сворачивания','через сколько после ухода курсора остров свернётся',150,1500,50,u.leave,v=>(v/1000).toFixed(2).replace('.',',')+' с',v=>uiSet('leave',+v)));
+  c.appendChild(toggle('Раскрывать при наведении','если выключить, остров раскрывается только по клику',u.hover,v=>uiSet('hover',v)));
+  c.appendChild(toggle('Ответы в свёрнутой таблетке','короткое уведомление с ответом, когда остров свёрнут',u.notice,v=>uiSet('notice',v)));
+  c.appendChild(range('Размер острова','от 80 до 130 процентов',80,130,5,u.scale,v=>v+'%',v=>uiSet('scale',+v)));
+  const pf=el('div','f','<label>Время и погода в таблетке<small>что показывать, пока остров свёрнут</small></label>');const ps=el('select');for(const [v,t] of [['sometimes','Иногда (на несколько секунд)'],['always','Всегда'],['off','Не показывать']])ps.appendChild(new Option(t,v));ps.value=u.pill;ps.onchange=()=>uiSet('pill',ps.value);pf.appendChild(ps);c.appendChild(pf);
+  c.appendChild(toggle('Таймер и учёба в таблетке','оставшееся время с кольцом, пока остров свёрнут',u.live,v=>uiSet('live',v)));
+  c.appendChild(toggle('Индикатор Caps Lock и раскладки','коротко показывает в таблетке, когда меняется',u.indic,v=>uiSet('indic',v)));
+  c=card(S.gen,'Поведение окна');
+  c.appendChild(toggle('Прятать остров в играх и на весь экран','пока играете или смотрите видео на весь экран, остров скрыт',u.hidegames,v=>uiSet('hidegames',v)));
+  c.appendChild(toggle('Не показывать остров на скриншотах и в записи экрана','для демонстрации экрана и созвонов (Windows 10 2004 и новее)',u.hidecap,v=>uiSet('hidecap',v)));
+  c.appendChild(toggle('Разрешить перетаскивать остров','зажмите пустое место на острове и потяните',u.drag,v=>uiSet('drag',v)));
+  const rb=el('div','f','<button class="g" id="resetpos" type="button">Вернуть остров на место</button>');rb.querySelector('button').onclick=()=>tell({reset:true});c.appendChild(rb);
+  /* Голос */
+  c=card(S.voice,'Голос и микрофон');for(const k of KEYS.voice)c.appendChild(await field(by[k]));
+  const b=el('div','bar');b.style.cssText='border:0;padding:0 0 10px;background:none';b.innerHTML='<button class="g" id="mic">Проверить микрофон</button><button class="g" id="tts">Проверить голос</button>';S.voice.appendChild(b);S.voice.appendChild(el('div','lvl','<i id="lvli"></i>')).id='lvl';
+  /* Ключи */
+  c=card(S.keys,'Нейросеть, голос, Telegram, прокси');for(const k of KEYS.keys)c.appendChild(await field(by[k]));
+  /* Команды */
+  c=card(S.cmds,'Безопасность и понимание речи');
+  c.appendChild(toggle('Понимать свободные фразы','нейросеть разбирает команды вроде «откройка мне кс»',cfg.nlu,()=>{},'nlu'));
+  for(const k of KEYS.cmds)c.appendChild(await field(by[k]));
+  S.cmds.appendChild(el('h2','','Мои голосовые команды'));const mc=el('div','card');mc.style.padding='6px 16px 12px';mc.id='mycmds';S.cmds.appendChild(mc);mycmds();
+  S.cmds.appendChild(el('footer','','Научить новой команде: «Веспер, запомни: когда я скажу «ночь», выключи звук и сверни всё».'));
+  S.cmds.appendChild(el('footer','','Папка данных: '+esc(cfg.data_dir)+' · версия '+esc(cfg.version)+(cfg.vault?' · ключи хранятся в Диспетчере учётных данных Windows':'')));
+  $('#test').style.display=sec==='keys'?'':'none';
+  $('#mic').onclick=micTest;$('#tts').onclick=ttsTest;
+}
+async function mycmds(){const box=$('#mycmds');if(!box)return;try{const r=await fetch('/api/mycmds',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const d=await r.json();
+  box.innerHTML=d.commands.length?'':'<small style="margin-top:8px">Своих команд пока нет</small>';
+  for(const c of d.commands){const row=el('div','row','<span>«'+esc(c.phrase)+'» · '+c.steps+' шаг.</span><button title="Удалить">×</button>');row.querySelector('button').onclick=async()=>{await fetch('/api/mycmds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'delete',phrase:c.phrase})});mycmds()};box.appendChild(row)}}catch(e){box.innerHTML='<small>Не удалось загрузить список</small>'}}
+async function load(){try{const r=await fetch('/api/settings');if(!r.ok)throw new Error('HTTP '+r.status);cfg=await r.json()}catch(e){show('Не удалось загрузить настройки: '+e,'bad');return}await build()}
+function collect(){const v={};for(const x of cfg.fields){const e=document.getElementById('k_'+x.key);if(e)v[x.key]=e.value.trim()}return {values:v,nlu:$('#nlu').checked}}
+$('#save').onclick=async()=>{
+  const r=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())});
+  const d=await r.json();if(!r.ok){show(d.error||'Не удалось сохранить','bad');return}
+  show('Сохранено. Нейросеть, микрофон и поиск уже работают с новыми настройками. Для Telegram нужен перезапуск: значок в трее, «Перезапустить».','ok');tell({saved:true});const keep=sec;load().then(()=>{if(keep!==sec)document.querySelectorAll('nav button')[SECS.findIndex(s=>s.id===keep)].click()});
+};
+$('#test').onclick=async()=>{
+  $('#test').disabled=true;show('Проверяю…','');
+  try{const r=await fetch('/api/settings/test',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const d=await r.json();show(d.text||d.error||'Нет ответа',d.ok?'ok':'bad')}catch(e){show('Ошибка: '+e,'bad')}
+  $('#test').disabled=false;
+};
+async function ttsTest(){
+  const b=$('#tts');b.disabled=true;show('Генерирую голос…','');
+  try{
+    const sv=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())});
+    if(!sv.ok){show('Не удалось применить настройки','bad')}else{
+      const r=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:'Веспер на связи. Чем могу помочь, сэр?',rate:1})});const d=await r.json();
+      if(d.ok&&d.audio){const a=new Audio('data:'+d.mime+';base64,'+d.audio);a.onended=()=>{};await a.play();show('Говорю нейросетевым голосом.','ok')}
+      else show('Нейросетевой голос недоступен ('+(d.error||'нет ответа')+'). Веспер будет говорить голосом Windows.','bad');
+    }
+  }catch(e){show('Ошибка: '+e,'bad')}
+  b.disabled=false;
+}
+async function micTest(){
+  const b=$('#mic');b.disabled=true;const lv=$('#lvl'),li=$('#lvli');lv.style.display='block';li.style.width='0';
+  show('Говорите в микрофон… идёт запись 5 секунд.','');
+  try{
+    const sv=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())});
+    if(!sv.ok){show('Не удалось применить настройки перед проверкой','bad')}
+    else{
+      const r=await fetch('/api/mic/test',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"secs":5}'});const d=await r.json();
+      if(d.peak!=null)li.style.width=Math.min(100,Math.round(d.peak/(d.threshold*3)*100))+'%';
+      show(d.message||'Нет ответа',d.ok&&d.heard?'ok':'bad');
+    }
+  }catch(e){show('Ошибка: '+e,'bad')}
+  b.disabled=false;
+}
+document.documentElement.style.setProperty('--acc',uiGet().accent);
+load();
+</script></body></html>

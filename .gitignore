@@ -1,0 +1,29 @@
+# Сборка .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Личные настройки и ключи (не публиковать!)
+settings.json
+jarvis_*.json
+vesper_*.json
+!settings.example.json
+
+# Публикация и установщик
+installer/publish/
+installer/Output/
+
+# Данные приложения рядом с exe
+island_prefs.json
+island.log
+clip_history.json
+shelf.json
+*_notes.json
+*_notes.txt
+*_memory.json
+*_extra.json
+*-data.json
+*-reminders.json
+island_notes.json
