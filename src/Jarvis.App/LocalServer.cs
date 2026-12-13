@@ -67,7 +67,7 @@ namespace Jarvis.App
         private static string HomeDir => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);   // свойство, а не статическое поле: нет падающего инициализатора
         private static string DataPath(string name) => Path.Combine(AppContext.BaseDirectory, name);
 
-        public const string AppVersion = "3";   // Program.cs: второй запуск со старой версией убивает её и стартует заново
+        public const string AppVersion = "1.0.1";   // второй запуск со старой версией убивает её и стартует заново
 
         // серверная история диалога (память последних реплик; панель может прислать свою в /api/command)
         private readonly object _histLock = new();
@@ -383,7 +383,7 @@ namespace Jarvis.App
                 fields,
                 nlu = !(d.TryGetValue("__nlu", out var nlu) && nlu == "0"),
                 data_dir = AppContext.BaseDirectory,
-                version = "3.6",
+                version = "1.0.1",
                 vault = true
             });
         }
@@ -413,6 +413,7 @@ namespace Jarvis.App
             d["__nlu"] = nluVal ? "1" : "0";
             SettingsStore.Save(d);
             ApplyKeys();
+            _ai.Reconfigure(SettingsStore.Get("LLM_API_KEY"));
             ctx.Resp.Json(new { ok = true });
         }
 
@@ -441,8 +442,8 @@ namespace Jarvis.App
             var d = SettingsStore.Load();
             string Get(string k) => d.TryGetValue(k, out var v) ? v : "";
             m.MicDevice = Get("VESPER_MIC_DEVICE"); m.LlmApiKey = Get("LLM_API_KEY");
-            if (!string.IsNullOrWhiteSpace(Get("STT_API_KEY"))) m.SttApiKey = Get("STT_API_KEY");
-            else if (!string.IsNullOrWhiteSpace(Get("LLM_API_KEY"))) m.SttApiKey = Get("LLM_API_KEY");
+            // безусловно: иначе при очистке STT-ключа у shared-микрофона остался бы прежний ключ
+            m.SttApiKey = !string.IsNullOrWhiteSpace(Get("STT_API_KEY")) ? Get("STT_API_KEY") : Get("LLM_API_KEY");
             if (double.TryParse(Get("VESPER_MIC_THRESHOLD"), out var th) && th > 0) m.Threshold = th;
             if (!string.IsNullOrEmpty(Get("STT_URL"))) m.SttUrl = Get("STT_URL");
             if (!string.IsNullOrEmpty(Get("STT_MODEL"))) m.SttModel = Get("STT_MODEL");
@@ -525,8 +526,16 @@ namespace Jarvis.App
         public static void ApplyKeys()
         {
             foreach (var kv in SettingsStore.Load())
+            {
                 if (IsSecret(kv.Key) && !string.IsNullOrEmpty(kv.Value))
                     Environment.SetEnvironmentVariable(kv.Key, kv.Value);
+                // адрес/модель нейросети — не секреты, но AiIntentClient читает их из окружения:
+                // без этого Reconfigure после «Сохранить» подхватил бы старые значения
+                else if (kv.Key.Equals("LLM_URL", StringComparison.OrdinalIgnoreCase)
+                      || kv.Key.Equals("LLM_MODEL", StringComparison.OrdinalIgnoreCase))
+                    Environment.SetEnvironmentVariable(kv.Key,
+                        string.IsNullOrWhiteSpace(kv.Value) ? null : kv.Value);
+            }
         }
 
         private static bool IsSecret(string name) =>

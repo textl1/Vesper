@@ -1,6 +1,6 @@
 ; Установщик Vesper (Inno Setup 6). Собирается командой build_installer.bat, вручную его запускать не нужно.
 #ifndef AppVer
-  #define AppVer "3.0"
+  #define AppVer "1.0.1"
 #endif
 
 [Setup]

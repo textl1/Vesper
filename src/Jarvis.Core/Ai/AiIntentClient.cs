@@ -44,9 +44,9 @@ namespace Jarvis.Core.Ai
         private const string DefaultUrl = "https://api.groq.com/openai/v1/chat/completions";
         private const string DefaultModel = "qwen/qwen3.8-27b";
 
-        private readonly string _apiKey;
-        private readonly string _url;
-        private readonly string _model;
+        private string _apiKey;
+        private string _url;
+        private string _model;
         private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(45) };
         private readonly Dictionary<string, string?> _cache = new(StringComparer.OrdinalIgnoreCase);
 
@@ -71,6 +71,22 @@ namespace Jarvis.Core.Ai
 
         /// <summary>Ключ задан — можно обращаться к модели.</summary>
         public bool IsConfigured => !string.IsNullOrWhiteSpace(_apiKey);
+
+        /// <summary>Применить новые ключ/адрес/модель без перезапуска (так же, как конструктор) и сбросить кеш команд.</summary>
+        /// <param name="apiKey">Ключ LLM (LLM_API_KEY).</param>
+        /// <param name="url">Явный endpoint; null → LLM_URL из окружения → Groq.</param>
+        /// <param name="model">Явная модель; null → LLM_MODEL из окружения → qwen/qwen3.8-27b.</param>
+        public void Reconfigure(string apiKey, string? url = null, string? model = null)
+        {
+            _apiKey = apiKey ?? "";
+            _url = !string.IsNullOrWhiteSpace(url) ? url
+                 : !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LLM_URL")) ? Environment.GetEnvironmentVariable("LLM_URL")!
+                 : DefaultUrl;
+            _model = !string.IsNullOrWhiteSpace(model) ? model
+                 : !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LLM_MODEL")) ? Environment.GetEnvironmentVariable("LLM_MODEL")!
+                 : DefaultModel;
+            _cache.Clear();
+        }
 
         /// <summary>
         /// Главный вход: нестандартная фраза → каноническая команда (запускается заново через CommandHandler)

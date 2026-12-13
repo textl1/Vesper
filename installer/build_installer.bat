@@ -60,7 +60,7 @@ if not defined ISCC (
 echo Inno Setup: %ISCC%
 
 rem ---- 3. версия
-set "VER=3.0"
+set "VER=1.0.1"
 
 echo.
 echo Собираю установщик...
