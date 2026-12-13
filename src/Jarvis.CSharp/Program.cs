@@ -20,7 +20,7 @@ namespace Jarvis.CSharp
             var plus = new PlusFeatures();
 
             // LLM для свободных формулировок: ключ — в переменной окружения LLM_API_KEY,
-            // URL/модель — LLM_URL/LLM_MODEL, иначе Groq + qwen/qwen3.8-27b (внутри AiIntentClient)
+            // URL/модель — LLM_URL/LLM_MODEL, иначе Groq + openai/gpt-oss-120b (внутри AiIntentClient)
             string? key = Environment.GetEnvironmentVariable("LLM_API_KEY");
             if (!string.IsNullOrWhiteSpace(key))
             {

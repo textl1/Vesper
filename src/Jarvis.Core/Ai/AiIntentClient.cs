@@ -42,7 +42,7 @@ namespace Jarvis.Core.Ai
             "отложи на 10 минут | открой папку загрузки";
 
         private const string DefaultUrl = "https://api.groq.com/openai/v1/chat/completions";
-        private const string DefaultModel = "qwen/qwen3.8-27b";
+        private const string DefaultModel = "openai/gpt-oss-120b";
 
         private string _apiKey;
         private string _url;
@@ -57,7 +57,7 @@ namespace Jarvis.Core.Ai
 
         /// <param name="apiKey">Ключ LLM (LLM_API_KEY).</param>
         /// <param name="url">Явный endpoint; null → LLM_URL из окружения → Groq.</param>
-        /// <param name="model">Явная модель; null → LLM_MODEL из окружения → qwen/qwen3.8-27b.</param>
+        /// <param name="model">Явная модель; null → LLM_MODEL из окружения → openai/gpt-oss-120b.</param>
         public AiIntentClient(string apiKey, string? url = null, string? model = null)
         {
             _apiKey = apiKey ?? "";
@@ -75,7 +75,7 @@ namespace Jarvis.Core.Ai
         /// <summary>Применить новые ключ/адрес/модель без перезапуска (так же, как конструктор) и сбросить кеш команд.</summary>
         /// <param name="apiKey">Ключ LLM (LLM_API_KEY).</param>
         /// <param name="url">Явный endpoint; null → LLM_URL из окружения → Groq.</param>
-        /// <param name="model">Явная модель; null → LLM_MODEL из окружения → qwen/qwen3.8-27b.</param>
+        /// <param name="model">Явная модель; null → LLM_MODEL из окружения → openai/gpt-oss-120b.</param>
         public void Reconfigure(string apiKey, string? url = null, string? model = null)
         {
             _apiKey = apiKey ?? "";

@@ -71,7 +71,7 @@ dotnet test Jarvis.sln
 |---|---|---|
 | `LLM_API_KEY` | — | Ключ Groq для нейросети |
 | `LLM_URL` | `https://api.groq.com/openai/v1/chat/completions` | Endpoint LLM |
-| `LLM_MODEL` | `qwen/qwen3.8-27b` | Модель LLM |
+| `LLM_MODEL` | `openai/gpt-oss-120b` | Модель LLM; другую модель можно задать самостоятельно в настройках, например `qwen/qwen3.8-27b` |
 | `STT_API_KEY` | — | Ключ Groq для Whisper |
 | `STT_MODEL` | `whisper-large-v3-turbo` | Модель распознавания |
 | `VESPER_MIC_DEVICE` | устройство Windows по умолчанию | Номер или название микрофона |

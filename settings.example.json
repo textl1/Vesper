@@ -1,7 +1,7 @@
 {
   "LLM_API_KEY": "gsk_ВСТАВЬТЕ_КЛЮЧ_GROQ",
   "LLM_URL": "https://api.groq.com/openai/v1/chat/completions",
-  "LLM_MODEL": "qwen/qwen3.8-27b",
+  "LLM_MODEL": "openai/gpt-oss-120b",
   "STT_API_KEY": "gsk_ВСТАВЬТЕ_КЛЮЧ_GROQ",
   "STT_URL": "https://api.groq.com/openai/v1/audio/transcriptions",
   "STT_MODEL": "whisper-large-v3-turbo",
